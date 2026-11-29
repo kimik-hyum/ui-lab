@@ -12,6 +12,7 @@ type TopicDefinition = {
   id: string;
   title: string;
   description: ReactNode;
+  summary: ComparisonTopic['summary'];
   leftAnchors: string[];
   rightAnchors: string[];
   fallbackLeftLines: number[];
@@ -22,6 +23,10 @@ const TOPIC_DEFINITIONS: TopicDefinition[] = [
     {
         id: 'state-mgmt',
         title: "수동 상태 복제와 낙관 상태 계산",
+        summary: {
+          left: "부모의 목록을 로컬 상태로 복사하고 원본이 바뀔 때 다시 맞춥니다.",
+          right: <><code>useOptimistic</code>이 원본 목록과 진행 중인 추가 작업으로 표시할 목록을 계산합니다.</>,
+        },
         description: (
             <div className="space-y-2">
                 <p>
@@ -42,6 +47,10 @@ const TOPIC_DEFINITIONS: TopicDefinition[] = [
     {
         id: 'write-path',
         title: "직접 롤백과 자동 복원",
+        summary: {
+          left: <>저장에 실패하면 <code>setLocalItems(previousItems)</code>로 백업한 목록을 복원합니다.</>,
+          right: "저장에 성공한 항목만 원본에 추가하므로 실패한 항목은 낙관 목록에서 사라집니다.",
+        },
         description: (
             <div className="space-y-2">
                 <p>
@@ -62,6 +71,10 @@ const TOPIC_DEFINITIONS: TopicDefinition[] = [
     {
         id: 'concurrency',
         title: "연속 요청과 중복 실행 방지",
+        summary: {
+          left: "처리한 요청 ID를 건너뛰고, 실패한 요청은 백업한 목록으로 되돌립니다.",
+          right: "처리한 요청 ID를 건너뛰고, 새 요청의 낙관적 추가는 Transition 안에서 실행합니다.",
+        },
         description: (
             <div className="space-y-2">
                 <p>
@@ -111,6 +124,7 @@ export function ClientPage({ traditionalCode, optimisticCode }: { traditionalCod
       id: topic.id,
       title: topic.title,
       description: topic.description,
+      summary: topic.summary,
       leftLines: resolveTopicLines(topic.leftAnchors, leftAnchorLines, topic.fallbackLeftLines),
       rightLines: resolveTopicLines(topic.rightAnchors, rightAnchorLines, topic.fallbackRightLines),
     }));

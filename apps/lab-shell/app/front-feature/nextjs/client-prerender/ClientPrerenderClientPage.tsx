@@ -11,6 +11,10 @@ const TOPICS = [
   {
     id: "client-boundary",
     title: "use client도 서버 HTML에 참여",
+    summary: {
+      left: "Client Component인 카운터도 기본 설정에서는 서버 HTML에 들어갑니다.",
+      right: "클라이언트 래퍼가 ssr: false로 불러오는 카운터를 서버 렌더링에서 제외합니다.",
+    },
     description: "양쪽 카운터는 Client Component입니다. use client는 상태·이벤트를 쓰는 경계이며 SSR을 끄는 설정이 아닙니다. 브라우저 전용 코드의 실행 위치를 구분해야 서버 오류를 피할 수 있습니다.",
     left: [9],
     right: [2, 17],
@@ -18,6 +22,10 @@ const TOPICS = [
   {
     id: "initial-output",
     title: "첫 HTML의 카운터와 대체 표시",
+    summary: {
+      left: "첫 응답에 카운트와 버튼이 들어 있어 JavaScript가 실행되기 전에도 보입니다.",
+      right: "첫 응답에는 대체 표시가 들어가고 브라우저에서 모듈을 불러온 뒤 카운터가 나타납니다.",
+    },
     description: "기본 사전 렌더링은 카운터를 서버에서 HTML로 만듭니다. next/dynamic · ssr: false는 Client wrapper에서 ssr: false로 카운터를 제외하고 loading을 보냅니다. JS가 실행되지 않으면 ssr: false로 불러온 카운터는 나타나지 않습니다.",
     left: [2, 5],
     right: [7, 8, 9, 10],
@@ -25,6 +33,10 @@ const TOPICS = [
   {
     id: "interaction",
     title: "동작은 같은 코드, 시작 방식은 다르게",
+    summary: {
+      left: "React가 서버 HTML에 클릭 동작을 연결하면 카운트를 올릴 수 있습니다.",
+      right: "브라우저가 카운터를 처음 렌더링한 뒤 같은 클릭 함수로 카운트를 올립니다.",
+    },
     description: "같은 useState·클릭 함수를 공유합니다. 브라우저에서 기본 사전 렌더링은 기존 HTML을 hydrate하고 next/dynamic · ssr: false는 카운터를 새로 렌더링합니다. HTML 표시만으로 이벤트 연결을 판단할 수 없어 실제 버튼 동작을 확인해야 합니다.",
     left: [14, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
     right: [22, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
@@ -44,6 +56,7 @@ export function ClientPrerenderClientPage({ prerenderedCode, clientOnlyCode }: {
       id: topic.id,
       title: topic.title,
       description: <p>{topic.description}</p>,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.left),
       rightLines: resolveTopicLines([topic.id], right, topic.right),
     }));

@@ -11,6 +11,10 @@ const TOPICS = [
   {
     id: "shared-function",
     title: "한 서버 요청 안에서 결과 재사용",
+    summary: {
+      left: "서버 함수는 같은 팀 ID로 다시 호출해도 새로 실행됩니다.",
+      right: "cache()로 감싼 함수를 공유하면 한 서버 요청 안에서 같은 팀의 결과를 재사용합니다.",
+    },
     description: "일반 서버 함수는 호출할 때마다 함수를 실행합니다. React cache()는 모듈에서 한 번 만든 cache 함수를 공유해 같은 인자의 중복 작업을 줄입니다. 서버 컴포넌트 안에서 호출해야 적용됩니다.",
     left: [9],
     right: [9, 15, 16, 17, 18, 19],
@@ -18,6 +22,10 @@ const TOPICS = [
   {
     id: "argument-key",
     title: "같은 팀과 다른 팀을 구분",
+    summary: {
+      left: "팀 ID가 같은 카드도 각각 데이터 함수를 실행합니다.",
+      right: "문자열 팀 ID가 같은 카드끼리만 같은 조회 결과를 받습니다.",
+    },
     description: "양쪽 모두 문자열 팀 ID 세 개를 전달합니다. React cache()는 같은 ID끼리 결과를 공유하고 다른 팀은 따로 실행합니다. 새 객체를 매번 인자로 만들면 참조가 달라 재사용되지 않을 수 있습니다.",
     left: [8, 16, 17, 18],
     right: [8, 24, 25, 26],
@@ -25,6 +33,10 @@ const TOPICS = [
   {
     id: "execution-id",
     title: "새 응답에서는 다시 실행",
+    summary: {
+      left: "함수가 호출될 때마다 실행 ID를 새로 만듭니다.",
+      right: "한 응답에서 공유하던 실행 ID도 새 서버 요청에서는 새로 만들어집니다.",
+    },
     description: "ID는 실제 공통 함수에서 생성합니다. React cache()의 결과는 서버 요청 사이에 유지되지 않으므로 새 응답에서는 ID가 달라집니다. 영속 캐시나 브라우저 캐시를 관리하는 코드가 아닙니다.",
     left: [31, 32, 33, 34],
     right: [39, 40, 41, 42],
@@ -40,6 +52,7 @@ export function RequestCacheClientPage({ directCode, cachedCode }: { directCode:
       id: topic.id,
       title: topic.title,
       description: <p>{topic.description}</p>,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.left),
       rightLines: resolveTopicLines([topic.id], right, topic.right),
     }));

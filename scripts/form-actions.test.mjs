@@ -72,7 +72,7 @@ test("공통 처리 코드를 합쳐도 네 토픽의 진입 줄과 fallback이 
     `// ManualProfileForm.tsx\n${manual}\n// 공통 함수: form-action.ts\n${shared}`,
     `// ActionProfileForm.tsx\n${action}\n// 별도 파일: ActionFormFields.tsx\n${fields}\n// 공통 함수: form-action.ts\n${shared}`,
   ];
-  const definitions = [...client.matchAll(/\{ id: "([a-z-]+)"[^\n]+left: (\[[\d, ]+\]), right: (\[[\d, ]+\])/g)];
+  const definitions = [...client.matchAll(/\{\s+id: "([a-z-]+)"[\s\S]*?left: (\[[\d, ]+\]),\s+right: (\[[\d, ]+\])/g)];
   assert.deepEqual(definitions.map((match) => match[1]), ["form-state", "form-submit", "form-pending", "form-reset"]);
   for (const [side, code] of codes.entries()) {
     const anchors = collectAnchorLines(code);

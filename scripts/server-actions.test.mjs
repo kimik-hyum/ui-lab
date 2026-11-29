@@ -159,7 +159,7 @@ test("실제 좌우 소스의 네 토픽이 겹치지 않고 전송·공통 검�
     `// components/ApiNameForm.tsx\n${apiForm}\n// request-name.ts\n${request}\n// app/api/server-action-demo/route.ts\n${route}\n// verify-name.server.ts\n${validation}`,
     `// components/ServerActionNameForm.tsx\n${actionForm}\n// actions.ts\n${action}\n// verify-name.server.ts\n${validation}`,
   ];
-  const definitions = [...client.matchAll(/\{ id: "([a-z-]+)"[^\n]+left: (\[[\d, ]+\]), right: (\[[\d, ]+\])/g)];
+  const definitions = [...client.matchAll(/\{\s+id: "([a-z-]+)"[\s\S]*?left: (\[[\d, ]+\]),\s+right: (\[[\d, ]+\])/g)];
   assert.equal(definitions.length, 4);
   for (const [side, code] of codes.entries()) {
     const anchors = collectAnchorLines(code);
