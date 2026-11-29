@@ -1,11 +1,24 @@
 'use client';
 
-import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import type { ComparisonTopic } from './ComparisonTypes';
 import { ComparisonDetails } from './ComparisonDetails';
 import { codeExcerpt } from './codeExcerpt';
 
 const AnimatedCodeExcerpt = lazy(() => import('./AnimatedCodeExcerpt'));
+
+class ExcerptBoundary extends Component<{ text: string; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    const fallback = <pre>{this.props.text}</pre>;
+    return this.state.failed ? fallback : <Suspense fallback={fallback}>{this.props.children}</Suspense>;
+  }
+}
 
 type MobileComparisonCodeProps = {
   side: 'left' | 'right';
@@ -50,9 +63,9 @@ export function MobileComparisonCode({ side, title, leftCode, rightCode, topic, 
               {excerpt.rows.map((row, index) => <div key={index} className={`h-[22px] min-w-8 border-l-2 px-1 ${row.focused ? accent : 'border-transparent text-gray-400'}`}>{row.number}</div>)}
             </div>
             <div className="min-w-0 flex-1 pl-1 pr-2">
-              <Suspense fallback={<pre>{excerpt.text}</pre>}>
+              <ExcerptBoundary text={excerpt.text}>
                 <AnimatedCodeExcerpt left={left.text} right={right.text} side={side} />
-              </Suspense>
+              </ExcerptBoundary>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { useMediaQuery } from '@base-ui/react/unstable-use-media-query';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Activity, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComparisonTopic } from './ComparisonTypes';
 import { ComparisonCodeBlock } from './ComparisonCodeBlock';
 import { ComparisonDetails } from './ComparisonDetails';
@@ -157,7 +157,11 @@ export function ComparisonTemplate({
                 selectTopic(topic);
                 scrollToLine(mobileSide, mobileSide === 'left' ? topic.leftLines[0] : topic.rightLines[0]);
               }}>
-              {renderCode(mobileSide)}
+              {(['left', 'right'] as const).map((side) => (
+                <Activity key={side} mode={mobileSide === side ? 'visible' : 'hidden'}>
+                  {renderCode(side)}
+                </Activity>
+              ))}
             </MobileComparisonCode>
           ) : <TooltipProvider><div className="grid min-w-0 grid-cols-1 gap-4 p-5 sm:p-7 lg:grid-cols-2 lg:p-6">
             {(['left', 'right'] as const).map((side) => {
