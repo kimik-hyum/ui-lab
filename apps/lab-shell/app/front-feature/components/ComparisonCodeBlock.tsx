@@ -20,6 +20,7 @@ interface CodeBlockProps {
     onLineHover?: (line: number | null, y?: number) => void;
     onLineSelect?: (line: number) => void;
     getLineHint?: (line: number) => CodeLineHint | undefined;
+    showLineTooltips?: boolean;
     scrollRef?: React.Ref<HTMLDivElement>;
 }
 
@@ -34,6 +35,7 @@ export function ComparisonCodeBlock({
     onLineHover,
     onLineSelect,
     getLineHint,
+    showLineTooltips = true,
     scrollRef
 }: CodeBlockProps) {
     const isRed = color === 'red';
@@ -63,7 +65,7 @@ export function ComparisonCodeBlock({
                         const line = Number(node.properties?.['data-line']);
                         const hint = getLineHint?.(line);
                         const element = createElement({ node, stylesheet, useInlineStyles, key: index });
-                        return hint && React.isValidElement(element)
+                        return showLineTooltips && hint && React.isValidElement(element)
                             ? <TooltipTrigger key={index} handle={tooltipHandle} payload={hint} delay={200} aria-describedby={tooltipId} render={element} />
                             : element;
                     })}
@@ -103,14 +105,14 @@ export function ComparisonCodeBlock({
                     {code}
                 </SyntaxHighlighter>
             </div>
-            <Tooltip handle={tooltipHandle}>
+            {showLineTooltips && <Tooltip handle={tooltipHandle}>
                 {({ payload }) => <TooltipContent id={tooltipId}>
                     <p className={`mb-1 text-[11px] font-medium ${isRed ? 'text-red-700' : 'text-blue-700'}`}>{sourceLabel}</p>
                     <p className="font-semibold">{payload?.title}</p>
-                    <div className="mt-2 space-y-2 leading-6 text-muted-foreground [&_.text-red-300]:text-red-700 [&_.text-blue-300]:text-blue-700 [&_code]:rounded [&_code]:bg-surface [&_code]:px-1 [&_code]:text-foreground">{payload?.description}</div>
+                    <div className="mt-1.5 space-y-2 break-keep text-[13px] leading-5 [overflow-wrap:anywhere] [&_.text-red-300]:text-red-700 [&_.text-blue-300]:text-blue-700 [&_code]:rounded [&_code]:bg-surface [&_code]:px-1 [&_code]:font-medium">{payload?.description}</div>
                     {onLineSelect && <p className="mt-2 border-t border-border pt-2 text-[11px] text-muted-foreground">클릭 또는 Enter로 강조 유지</p>}
                 </TooltipContent>}
-            </Tooltip>
+            </Tooltip>}
         </div>
     );
 }

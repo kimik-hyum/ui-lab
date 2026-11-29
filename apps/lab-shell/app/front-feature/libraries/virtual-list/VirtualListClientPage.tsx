@@ -11,9 +11,33 @@ import { VirtuosoListDemo } from "./components/VirtuosoListDemo";
 import styles from "./virtual-list.module.css";
 
 const TOPICS = [
-  { id: "rendering", title: "전체 행과 필요한 행", description: "map은 데이터 전체를 DOM으로 만듭니다. Virtuoso는 화면 주변에 필요한 행만 유지합니다. 같은 작업 목록을 보여주면서 DOM 규모를 줄이지만, 이것만으로 속도나 메모리 사용량을 판단할 수는 없습니다.", left: [30], right: [60, 61, 62] },
-  { id: "viewport", title: "같은 높이로 비교", description: "양쪽은 같은 48px 행과 320px 스크롤 영역을 사용합니다. Virtuoso의 fixedItemHeight는 실제 행 높이를 알아 크기 측정을 생략합니다. 높이가 달라지는 목록에는 이 고정값을 그대로 쓰면 안 됩니다.", left: [24, 25, 26, 27, 28, 29], right: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] },
-  { id: "navigation", title: "같은 항목으로 이동", description: "map은 행 높이로 scrollTop을 계산하고, Virtuoso는 scrollToIndex로 이동합니다. 초기 배치 전 클릭도 마지막 이동 명령으로 보관하고, 목록이 준비되면 애니메이션 없이 적용합니다. 각 스크롤 위치는 부모 ref에 저장하므로 코드 탭을 오가도 유지되며, 항목 수를 바꾸면 양쪽 모두 처음부터 시작합니다.", left: [12, 13, 14, 15, 16, 17, 18, 19], right: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43] },
+  {
+    id: "rendering", title: "전체 행과 필요한 행",
+    summary: {
+      left: "map으로 목록의 모든 항목을 DOM에 추가합니다.",
+      right: "Virtuoso가 현재 화면과 그 주변에 필요한 행만 DOM에 유지합니다.",
+    },
+    description: "map은 데이터 전체를 DOM으로 만듭니다. Virtuoso는 화면 주변에 필요한 행만 유지합니다. 같은 작업 목록을 보여주면서 DOM 규모를 줄이지만, 이것만으로 속도나 메모리 사용량을 판단할 수는 없습니다.",
+    left: [30], right: [60, 61, 62],
+  },
+  {
+    id: "viewport", title: "같은 높이로 비교",
+    summary: {
+      left: "높이 320px인 영역 안에서 48px 행 전체를 스크롤합니다.",
+      right: "Virtuoso에 실제 행 높이인 48px을 지정해 개별 높이 측정을 생략합니다.",
+    },
+    description: "양쪽은 같은 48px 행과 320px 스크롤 영역을 사용합니다. Virtuoso의 fixedItemHeight는 실제 행 높이를 알아 크기 측정을 생략합니다. 높이가 달라지는 목록에는 이 고정값을 그대로 쓰면 안 됩니다.",
+    left: [24, 25, 26, 27, 28, 29], right: [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
+  },
+  {
+    id: "navigation", title: "같은 항목으로 이동",
+    summary: {
+      left: "대상 행의 인덱스와 높이로 scrollTop을 계산해 이동합니다.",
+      right: "scrollToIndex에 인덱스를 넘겨 대상 행으로 이동합니다.",
+    },
+    description: "map은 행 높이로 scrollTop을 계산하고, Virtuoso는 scrollToIndex로 이동합니다. 초기 배치 전 클릭도 마지막 이동 명령으로 보관하고, 목록이 준비되면 애니메이션 없이 적용합니다. 각 스크롤 위치는 부모 ref에 저장하므로 코드 탭을 오가도 유지되며, 항목 수를 바꾸면 양쪽 모두 처음부터 시작합니다.",
+    left: [12, 13, 14, 15, 16, 17, 18, 19], right: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+  },
 ];
 
 export function VirtualListClientPage({ mapCode, virtuosoCode, libraryVersion }: { mapCode: string; virtuosoCode: string; libraryVersion: string }) {
@@ -28,6 +52,7 @@ export function VirtualListClientPage({ mapCode, virtuosoCode, libraryVersion }:
     const right = collectAnchorLines(virtuosoCode);
     return TOPICS.map((topic) => ({
       id: topic.id, title: topic.title, description: <p>{topic.description}</p>,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.left),
       rightLines: resolveTopicLines([topic.id], right, topic.right),
     }));

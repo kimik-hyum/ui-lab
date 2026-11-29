@@ -12,18 +12,30 @@ const TOPICS = [
   {
     id: "hidden-strategy",
     title: "화면을 가리는 방법과 Effect의 수명",
+    summary: {
+      left: "CSS로 탭을 가리면 화면에서 사라져도 Effect는 계속 실행됩니다.",
+      right: "Activity의 mode를 hidden으로 바꾸면 화면이 숨겨지고 Effect도 정리됩니다.",
+    },
     description: "CSS는 화면만 가리고 Effect를 유지합니다. Activity는 화면을 숨길 때 Effect도 정리합니다. 숨겨진 탭의 구독이나 타이머를 멈출 때 별도 조건 처리를 줄일 수 있습니다.",
     left: [14, 15, 16], right: [14, 15, 16],
   },
   {
     id: "background-effects",
     title: "같은 정리 함수, 다른 실행 시점",
+    summary: {
+      left: "숨겨진 탭에서도 interval이 유지되어 호출 횟수가 계속 늘어납니다.",
+      right: "탭을 숨기면 clearInterval이 실행되고 다시 열면 새 타이머가 시작됩니다.",
+    },
     description: "양쪽 모두 같은 interval과 clearInterval을 사용합니다. 숨기면 CSS 쪽 호출은 계속 늘고 Activity 쪽은 멈춥니다. 다시 표시하면 Activity의 Effect가 새로 시작하므로 구독과 정리는 반복 실행해도 안전해야 합니다.",
     left: [35, 36, 37, 38, 39, 40, 41, 42], right: [35, 36, 37, 38, 39, 40, 41, 42],
   },
   {
     id: "state-preservation",
     title: "Effect를 정리해도 입력 상태는 보존",
+    summary: {
+      left: "입력 컴포넌트가 마운트된 상태라 탭을 다시 열어도 메모가 남습니다.",
+      right: "Activity가 Effect를 정리한 뒤에도 입력 상태가 보존되어 메모가 남습니다.",
+    },
     description: "두 방식 모두 숨기기 전에 적은 메모를 유지합니다. Activity는 컴포넌트를 제거하는 조건부 렌더링과 달리 내부 상태를 보존하면서 Effect를 정리합니다. 화면을 다시 열 때 입력 복원 코드를 따로 만들지 않아도 됩니다.",
     left: [33, 46, 47, 48, 49, 50, 51, 52, 53, 54], right: [33, 46, 47, 48, 49, 50, 51, 52, 53, 54],
   },
@@ -40,6 +52,7 @@ export function ActivityClientPage({ traditionalCode, activityCode }: {
     const right = collectAnchorLines(activityCode);
     return TOPICS.map((topic) => ({
       id: topic.id, title: topic.title, description: <p>{topic.description}</p>,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.left),
       rightLines: resolveTopicLines([topic.id], right, topic.right),
     }));

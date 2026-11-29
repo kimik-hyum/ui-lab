@@ -10,6 +10,10 @@ const TOPICS = [
   {
     id: "start",
     title: "같은 입력 · 독립된 작업",
+    summary: {
+      left: "두 작업에 같은 지연 시간과 기준 시각을 전달합니다.",
+      right: "동시에 시작할 두 작업도 같은 지연 시간과 기준 시각을 사용합니다.",
+    },
     description: "양쪽에서 같은 두 서버 작업을 실행합니다. 서로의 결과를 사용하지 않는 독립적인 데이터만 동시에 불러올 수 있습니다.",
     fallbackLeft: [6],
     fallbackRight: [6],
@@ -17,6 +21,10 @@ const TOPICS = [
   {
     id: "wait",
     title: "차례로 await / Promise.all",
+    summary: {
+      left: <><code>getSummary()</code>가 끝난 뒤에야 <code>getActivity()</code>를 시작합니다.</>,
+      right: <>두 작업을 먼저 시작하고, <code>Promise.all</code>로 두 결과를 함께 기다립니다.</>,
+    },
     description: "순차 로딩은 첫 작업이 끝나야 다음 작업을 시작합니다. 동시 로딩은 둘을 먼저 시작하고 함께 기다립니다. 독립된 I/O의 대기 시간이 겹쳐 같은 결과를 더 일찍 준비할 수 있습니다.",
     fallbackLeft: [8, 9],
     fallbackRight: [8, 9, 10, 11],
@@ -24,6 +32,10 @@ const TOPICS = [
   {
     id: "result",
     title: "동시 로딩 ≠ 스트리밍",
+    summary: {
+      left: "마지막 작업까지 끝나면 두 결과를 한 화면에 담아 반환합니다.",
+      right: "동시에 시작했어도 두 결과가 모두 준비된 뒤에 화면을 반환합니다.",
+    },
     description: "둘 다 두 결과를 기다려 HTML을 반환하는 일괄 SSR입니다. 병렬화는 작업을 시작하는 순서, 스트리밍은 준비된 화면을 보내는 시점의 차이입니다. 유지보수 시 두 선택을 별도로 판단해야 합니다.",
     fallbackLeft: [11],
     fallbackRight: [13],
@@ -31,6 +43,10 @@ const TOPICS = [
   {
     id: "timing",
     title: "시간과 막대의 근거",
+    summary: {
+      left: "공통 기준 시각에서 각 작업의 시작과 끝을 재면 두 구간이 차례로 나타납니다.",
+      right: "같은 기준 시각에서 각 작업의 시작과 끝을 재면 두 대기 구간이 겹칩니다.",
+    },
     description: "양쪽 모두 performance.now() 차이로 인공지연을 포함한 작업 구간을 기록합니다. 막대 길이는 각 패널의 축에 비례하므로, 길이만으로 네트워크·첫 화면 속도를 판단할 수 없습니다.",
     fallbackLeft: [26, 27, 28, 32, 33, 34, 58, 59, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91],
     fallbackRight: [28, 29, 30, 34, 35, 36, 60, 61, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93],
@@ -47,6 +63,7 @@ export function DataLoadingClientPage({ leftCode, rightCode }: { leftCode: strin
       id: topic.id,
       title: topic.title,
       description: topic.description,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.fallbackLeft),
       rightLines: resolveTopicLines([topic.id], right, topic.fallbackRight),
     }));

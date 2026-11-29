@@ -84,7 +84,7 @@ test("공통 source를 합친 좌우 코드에서 모든 토픽에 겹치지 않
     readFile(new URL("connection-source.ts", base), "utf8"),
     readFile(new URL("EffectEventClientPage.tsx", base), "utf8"),
   ]);
-  const definitions = [...client.matchAll(/\{ id: "([a-z-]+)"[^\n]+left: (\[[\d, ]+\]), right: (\[[\d, ]+\])/g)];
+  const definitions = [...client.matchAll(/\{\s+id: "([a-z-]+)"[\s\S]*?left: (\[[\d, ]+\]),\s+right: (\[[\d, ]+\])/g)];
   assert.deepEqual(definitions.map((match) => match[1]), ["connection", "latest-value", "cleanup", "notification-policy"]);
 
   for (const [filename, fallbackIndex] of [["ReactiveConnection.tsx", 2], ["EffectEventConnection.tsx", 3]]) {

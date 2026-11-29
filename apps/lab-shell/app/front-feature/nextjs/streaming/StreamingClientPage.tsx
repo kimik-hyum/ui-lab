@@ -12,6 +12,10 @@ const TOPIC_DEFINITIONS = [
   {
     id: "parallel-data",
     title: "같은 요청을 동시에 시작합니다",
+    summary: {
+      left: "두 요청을 함께 시작하고 페이지에서 두 결과를 모두 기다립니다.",
+      right: "두 요청을 함께 시작하고 각 영역이 자신의 결과를 기다립니다.",
+    },
     description: (
       <div className="space-y-2">
         <p>양쪽 모두 같은 서버 fixture를 병렬로 불러옵니다. 데이터 종류와 인공지연은 같습니다.</p>
@@ -24,6 +28,10 @@ const TOPIC_DEFINITIONS = [
   {
     id: "reveal-boundary",
     title: "페이지 전체에서 기다릴까, 영역마다 기다릴까",
+    summary: {
+      left: "페이지가 Promise.all을 기다려 헤더와 두 결과를 한꺼번에 반환합니다.",
+      right: "각 Suspense 경계가 독립적으로 열려 먼저 준비된 요약부터 나타납니다.",
+    },
     description: (
       <div className="space-y-2">
         <p><strong>일괄 SSR:</strong> 페이지가 Promise.all을 기다린 뒤 헤더와 데이터를 함께 반환합니다. 화면을 한 번에 완성하는 흐름이 단순합니다.</p>
@@ -36,6 +44,10 @@ const TOPIC_DEFINITIONS = [
   {
     id: "loading-ui",
     title: "먼저 보여줄 화면에도 설계가 필요합니다",
+    summary: {
+      left: "두 결과가 준비된 뒤 화면을 내보내므로 영역별 대기 표시가 없습니다.",
+      right: "헤더와 영역별 대기 표시를 먼저 보내고 준비된 내용으로 교체합니다.",
+    },
     description: (
       <div className="space-y-2">
         <p><strong>일괄 SSR:</strong> 서버 데이터가 준비된 화면만 표시하므로 영역별 fallback 코드가 필요하지 않습니다.</p>
@@ -57,6 +69,7 @@ export default function StreamingClientPage({ blockingCode, streamingCode }: Str
       id: topic.id,
       title: topic.title,
       description: topic.description,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], leftAnchors, topic.fallbackLeftLines),
       rightLines: resolveTopicLines([topic.id], rightAnchors, topic.fallbackRightLines),
     }));

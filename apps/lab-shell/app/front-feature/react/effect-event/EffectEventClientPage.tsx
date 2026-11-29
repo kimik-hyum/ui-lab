@@ -11,10 +11,42 @@ import { EffectEventConnection } from "./components/EffectEventConnection";
 import { REACT_IMPLEMENTATION_LABELS } from "../comparison-labels";
 
 const TOPICS = [
-  { id: "connection", title: "연결 조건과 표시 설정을 구분", description: "theme를 의존성에 포함한 Effect는 테마 변경마다 정리·재연결됩니다. Effect Event 구현은 room만 연결 조건으로 남깁니다. 알림 표현을 바꿀 때 불필요한 연결 교체를 줄입니다.", left: [13, 16, 17], right: [16, 17, 19, 20] },
-  { id: "latest-value", title: "재연결 없이 최신 값 읽기", description: "useEffectEvent는 이벤트가 도착할 때 최신 렌더의 theme를 읽습니다. 테마를 바꿔도 구독을 유지하면서 새 알림에는 현재 테마가 적용됩니다. 오래된 클로저 문제를 피하기 위한 ref 동기화를 따로 두지 않아도 됩니다.", left: [14], right: [13, 14] },
-  { id: "cleanup", title: "필요한 정리는 두 방식 모두 유지", description: "방이 바뀌거나 화면이 사라질 때는 두 구현 모두 구독을 정리합니다. useEffectEvent는 Effect 내부 이벤트용이며, 의존성을 임의로 숨기거나 클릭 핸들러에 직접 쓰는 도구가 아닙니다.", left: [15], right: [18] },
-  { id: "notification-policy", title: "받은 알림은 공통 정책으로 보존", description: "두 방식 모두 같은 방에 재연결하면 마지막 알림을 유지하고, 다른 방에 연결하면 비웁니다. 알림 보존은 공통 source의 정책이며 useEffectEvent가 자동으로 제공하는 기능은 아닙니다.", left: [65, 66, 67], right: [68, 69, 70] },
+  {
+    id: "connection", title: "연결 조건과 표시 설정을 구분",
+    summary: {
+      left: "theme가 바뀌면 Effect가 기존 방 연결을 정리하고 다시 연결합니다.",
+      right: "알림 처리를 Effect Event로 옮겨 방이 바뀔 때만 다시 연결합니다.",
+    },
+    description: "theme를 의존성에 포함한 Effect는 테마 변경마다 정리·재연결됩니다. Effect Event 구현은 room만 연결 조건으로 남깁니다. 알림 표현을 바꿀 때 불필요한 연결 교체를 줄입니다.",
+    left: [13, 16, 17], right: [16, 17, 19, 20],
+  },
+  {
+    id: "latest-value", title: "재연결 없이 최신 값 읽기",
+    summary: {
+      left: "새 테마로 재연결하면서 현재 theme를 담은 알림 콜백을 등록합니다.",
+      right: "Effect Event가 알림을 받을 때 최신 theme를 읽어 연결을 유지합니다.",
+    },
+    description: "useEffectEvent는 이벤트가 도착할 때 최신 렌더의 theme를 읽습니다. 테마를 바꿔도 구독을 유지하면서 새 알림에는 현재 테마가 적용됩니다. 오래된 클로저 문제를 피하기 위한 ref 동기화를 따로 두지 않아도 됩니다.",
+    left: [14], right: [13, 14],
+  },
+  {
+    id: "cleanup", title: "필요한 정리는 두 방식 모두 유지",
+    summary: {
+      left: "방이나 테마가 바뀌면 정리 함수가 이전 연결을 끊습니다.",
+      right: "방을 바꾸거나 화면을 닫으면 정리 함수가 연결을 끊습니다.",
+    },
+    description: "방이 바뀌거나 화면이 사라질 때는 두 구현 모두 구독을 정리합니다. useEffectEvent는 Effect 내부 이벤트용이며, 의존성을 임의로 숨기거나 클릭 핸들러에 직접 쓰는 도구가 아닙니다.",
+    left: [15], right: [18],
+  },
+  {
+    id: "notification-policy", title: "받은 알림은 공통 정책으로 보존",
+    summary: {
+      left: "테마 때문에 같은 방에 재연결해도 공통 알림 저장소가 마지막 알림을 보존합니다.",
+      right: "테마만 바꾸면 연결을 유지하고 다른 방으로 옮기면 공통 저장소가 알림을 비웁니다.",
+    },
+    description: "두 방식 모두 같은 방에 재연결하면 마지막 알림을 유지하고, 다른 방에 연결하면 비웁니다. 알림 보존은 공통 source의 정책이며 useEffectEvent가 자동으로 제공하는 기능은 아닙니다.",
+    left: [65, 66, 67], right: [68, 69, 70],
+  },
 ];
 
 export function EffectEventClientPage({ reactiveCode, eventCode }: { reactiveCode: string; eventCode: string }) {
@@ -32,6 +64,7 @@ export function EffectEventClientPage({ reactiveCode, eventCode }: { reactiveCod
     const right = collectAnchorLines(eventCode);
     return TOPICS.map((topic) => ({
       id: topic.id, title: topic.title, description: <p>{topic.description}</p>,
+      summary: topic.summary,
       leftLines: resolveTopicLines([topic.id], left, topic.left),
       rightLines: resolveTopicLines([topic.id], right, topic.right),
     }));
